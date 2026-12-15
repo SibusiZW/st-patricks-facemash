@@ -29,4 +29,15 @@ export const smashFace = mutation({
             points: facePoints
         })
     }
-})
+});
+
+export const getMashes = query({
+    args: {},
+
+    handler: async (ctx) => {
+        return await ctx.db.query("faces")
+                        .withIndex("by_points")
+                        .order("desc")
+                        .collect()
+    }
+});
