@@ -9,7 +9,6 @@
  */
 
 import type * as faces from "../faces.js";
-import type * as mashes from "../mashes.js";
 
 import type {
   ApiFromModules,
@@ -19,7 +18,6 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   faces: typeof faces;
-  mashes: typeof mashes;
 }>;
 
 /**

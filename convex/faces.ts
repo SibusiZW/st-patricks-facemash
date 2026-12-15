@@ -1,7 +1,8 @@
-import { query } from './_generated/server';
+import { mutation, query } from './_generated/server';
 import { generateRandom } from "../lib/utils";
+import { v } from 'convex/values';
 
-export const getFace = query({
+export const getRandomFace = query({
     args: {},
 
     handler: async (ctx) => {
@@ -10,5 +11,22 @@ export const getFace = query({
 
         const index = generateRandom(0, tableNumRows - 1);
         return rows[index];
+    }
+});
+
+export const smashFace = mutation({
+    args: {
+        id: v.id("faces")
+    }, 
+
+    handler: async (ctx, args) => {
+        const face = await ctx.db.get("faces", args.id);
+        let facePoints = face?.points!;
+
+        facePoints++;
+
+        return await ctx.db.patch("faces", args.id, {
+            points: facePoints
+        })
     }
 })
