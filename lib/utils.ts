@@ -1,5 +1,5 @@
 export { cn } from "cn"
 
-export const generateRandom = (max: number, min: number) => {
+export const generateRandom = (min: number, max: number) => {
     return Math.floor(Math.random() * (max + min - 1)) + min;
 }
