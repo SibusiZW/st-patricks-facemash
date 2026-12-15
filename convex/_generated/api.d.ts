@@ -8,13 +8,17 @@
  * @module
  */
 
+import type * as faces from "../faces.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  faces: typeof faces;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
